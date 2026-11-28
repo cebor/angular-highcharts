@@ -1,12 +1,11 @@
 # Deploys the demo app (projects/... consumes the freshly built library) to
-# GitHub Pages whenever a version tag is pushed. Can also be run manually.
+# GitHub Pages on every push to main. Can also be run manually.
 
 name: Deploy demo to GitHub Pages
 
 on:
   push:
-    tags:
-      - "v*"
+    branches: [main]
   workflow_dispatch:
 
 permissions:
