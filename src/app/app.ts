@@ -270,7 +270,7 @@ export class App implements OnInit {
       credits: { enabled: false },
       xAxis: { categories: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] },
       yAxis: { categories: ['8-10', '10-12', '12-14', '14-16', '16-18', '18-20'] },
-      colorAxis: { min: 0, minColor: '#FFFFFF', maxColor: '#2563eb' },
+      colorAxis: { min: 0 },
       series: [
         {
           type: 'heatmap',
@@ -286,6 +286,7 @@ export class App implements OnInit {
     return new Chart({
       title: { text: 'Fruit consumption' },
       credits: { enabled: false },
+      colorAxis: {},
       series: [
         {
           type: 'treemap',
@@ -366,15 +367,14 @@ export class App implements OnInit {
       title: { text: 'Population by country (millions)' },
       credits: { enabled: false },
       mapNavigation: { enabled: true, buttonOptions: { verticalAlign: 'bottom' } },
-      colorAxis: { min: 0, minColor: '#e0ecff', maxColor: '#1e3a8a' },
+      colorAxis: { min: 0 },
       series: [
         {
           type: 'map',
           name: 'Population',
           joinBy: ['hc-key', 'key'],
           data: data.map(([key, value]) => ({ key, value })),
-          states: { hover: { color: '#f59e0b' } },
-          nullColor: '#e5e7eb'
+          states: { hover: { color: '#f59e0b' } }
         }
       ]
     } as HighmapsNS.Options);

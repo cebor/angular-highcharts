@@ -142,14 +142,14 @@ body {
 }
 
 /*
- * Cards stay light in both themes: Highcharts renders dark text on a light
- * background by default, so keeping the chart surface light guarantees readable
- * charts without theming every Highcharts variant. Light cards on a dark page is
- * a deliberate, common dashboard look.
+ * Cards follow the page theme. Highcharts 13 renders charts in light or dark
+ * mode on its own (`palette.colorScheme` defaults to `light dark`, i.e. the
+ * system preference); pointing its background variable at the card surface
+ * makes the chart blend into the card in both schemes.
  */
 .card {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   overflow: hidden;
@@ -171,18 +171,19 @@ body {
   margin: 0;
   font-size: 1.1rem;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--text);
 }
 
 .card__desc {
   margin: 0.35rem 0 0;
-  color: #6b7280;
+  color: var(--text-muted);
   font-size: 0.9rem;
 }
 
 .card__chart {
   padding: 0.5rem 0.75rem 1rem;
   min-height: 360px;
+  --highcharts-background-color: var(--bg-elevated);
 }
 
 /* --- Footer --------------------------------------------------------------- */
