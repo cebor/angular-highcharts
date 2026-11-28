@@ -9,8 +9,11 @@ workspace contains two projects:
 
 - **Library** (`projects/angular-highcharts/src/lib/`) — the publishable npm
   package `angular-highcharts`. This is the code that ships.
-- **Demo app** (`src/`) — a standalone, zoneless example app
-  (`provideZonelessChangeDetection`) used to develop and smoke-test the library.
+- **Demo app** (`src/`) — a standalone, zoneless example app (no `zone.js`;
+  zoneless is Angular's default) used to develop and smoke-test the library.
+  `src/main.ts` bootstraps `App` (`src/app/app.ts`) with `appConfig`
+  (`src/app/app.config.ts`), which registers `ChartModule` and the Highcharts
+  add-on modules. Static files live in `public/`.
 
 The library builds against the locally-built package via the `angular-highcharts`
 path mapping in `tsconfig.json` (→ `dist/angular-highcharts`), so **the library
@@ -112,10 +115,9 @@ npm run lint       # ESLint (flat config) — lints BOTH the demo app and librar
 Tests run on **Vitest** via Angular's `@angular/build:unit-test` builder in a
 Node + jsdom environment (no browser, no Karma). Globals (`describe`, `it`,
 `expect`, `vi`) are enabled via `"types": ["vitest/globals"]` in the spec
-tsconfigs. The environment is **zoneless**: the app build's `polyfills` are
-empty (no `zone.js`), and each `test` target points `providersFile` at a
-`test-providers.ts` that exports `provideZonelessChangeDetection()`, so the
-`TestBed` matches the app.
+tsconfigs. The environment is **zoneless** (no `zone.js` anywhere), and each
+`test` target points `providersFile` at a `test-providers.ts` that exports
+`provideZonelessChangeDetection()`, so the `TestBed` matches the app.
 
 Because rendering a real Highcharts chart needs a browser layout engine, unit
 tests avoid booting Highcharts: they push a **fake chart object** through a
@@ -193,9 +195,15 @@ Then bump the library's `peerDependencies` in
 - `angular.json` — the two projects (`lib-angular-highcharts` demo app,
   `angular-highcharts` library), each with `build`, `test` (Vitest) and `lint`
   targets.
-- `eslint.config.js` — flat ESLint config; app-prefix selector rules apply to
-  `src/**`, and library-specific relaxations (unprefixed selector, NgModule
-  directive, untyped module token) apply to `projects/**`.
+- `projects/angular-highcharts/package.json` `exports` (`./src/public-api.ts`)
+  — the entry point for the `@angular/build:library` builder (no
+  `ng-package.json`); `dist/angular-highcharts/package.json` gets the real
+  `exports`/`module`/`typings` at build time.
+- `eslint.config.js` — root flat ESLint config; applies to the demo app
+  (app-prefix selector rules, eager change detection allowed).
+- `projects/angular-highcharts/eslint.config.js` — extends the root config with
+  the library-specific relaxations (unprefixed selector, NgModule directive,
+  untyped module token); wired via the library `lint` target's `eslintConfig`.
 
 ## Compatibility
 

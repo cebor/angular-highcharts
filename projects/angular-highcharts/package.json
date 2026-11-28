@@ -20,7 +20,8 @@
     "@angular/core": ">=22.0.0",
     "highcharts": ">=12.0.0"
   },
-  "dependencies": {
-    "tslib": "^2.6.0"
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/public-api.ts"
   }
 }

@@ -72,7 +72,7 @@ This is an **Angular library wrapper** for Highcharts:
 npm run build:lib
 ```
 
-This builds the library to `dist/angular-highcharts` using Angular's `ng-packagr`.
+This builds the library to `dist/angular-highcharts` using Angular's `@angular/build:library` builder.
 
 ### Running the Demo App
 

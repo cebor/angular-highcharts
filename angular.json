@@ -1,6 +1,11 @@
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
+  "cli": {
+    "packageManager": "npm",
+    "analytics": false,
+    "schematicCollections": ["angular-eslint"]
+  },
   "newProjectRoot": "projects",
   "projects": {
     "lib-angular-highcharts": {
@@ -13,34 +18,28 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "outputPath": {
-              "base": "dist/lib-angular-highcharts"
-            },
-            "index": "src/index.html",
-            "polyfills": [],
+            "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "assets": [
-              "src/favicon.ico",
-              "src/assets"
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
             ],
-            "styles": [
-              "src/styles.css"
-            ],
-            "scripts": [],
-            "browser": "src/main.ts"
+            "styles": ["src/styles.css"]
           },
           "configurations": {
             "production": {
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "2mb",
-                  "maximumError": "5mb"
+                  "maximumWarning": "2MB",
+                  "maximumError": "5MB"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "2kb",
-                  "maximumError": "4kb"
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
                 }
               ],
               "outputHashing": "all"
@@ -48,8 +47,7 @@
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true,
-              "namedChunks": true
+              "sourceMap": true
             }
           },
           "defaultConfiguration": "production"
@@ -66,31 +64,16 @@
           },
           "defaultConfiguration": "development"
         },
-        "extract-i18n": {
-          "builder": "@angular/build:extract-i18n",
-          "options": {
-            "buildTarget": "lib-angular-highcharts:build"
-          }
-        },
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "tsConfig": "tsconfig.spec.json",
-            "buildTarget": "lib-angular-highcharts:build:development",
-            "runner": "vitest",
-            "providersFile": "src/test-providers.ts",
-            "include": [
-              "src/**/*.spec.ts"
-            ]
+            "providersFile": "src/test-providers.ts"
           }
         },
         "lint": {
           "builder": "@angular-eslint/builder:lint",
           "options": {
-            "lintFilePatterns": [
-              "src/**/*.ts",
-              "src/**/*.html"
-            ]
+            "lintFilePatterns": ["src/**/*.ts", "src/**/*.html"]
           }
         }
       }
@@ -98,20 +81,19 @@
     "angular-highcharts": {
       "projectType": "library",
       "root": "projects/angular-highcharts",
-      "sourceRoot": "projects/angular-highcharts/src",
+      "sourceRoot": "projects/angular-highcharts",
       "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
-            "project": "projects/angular-highcharts/ng-package.json"
+            "tsConfig": "projects/angular-highcharts/tsconfig.lib.json"
           },
           "configurations": {
-            "production": {
-              "tsConfig": "projects/angular-highcharts/tsconfig.lib.prod.json"
-            },
+            "production": {},
             "development": {
-              "tsConfig": "projects/angular-highcharts/tsconfig.lib.json"
+              "compilationMode": "full",
+              "declarationMap": true
             }
           },
           "defaultConfiguration": "production"
@@ -120,12 +102,7 @@
           "builder": "@angular/build:unit-test",
           "options": {
             "tsConfig": "projects/angular-highcharts/tsconfig.spec.json",
-            "buildTarget": "lib-angular-highcharts:build:development",
-            "runner": "vitest",
-            "providersFile": "projects/angular-highcharts/src/test-providers.ts",
-            "include": [
-              "projects/angular-highcharts/src/**/*.spec.ts"
-            ]
+            "providersFile": "projects/angular-highcharts/src/test-providers.ts"
           }
         },
         "lint": {
@@ -134,42 +111,11 @@
             "lintFilePatterns": [
               "projects/angular-highcharts/**/*.ts",
               "projects/angular-highcharts/**/*.html"
-            ]
+            ],
+            "eslintConfig": "projects/angular-highcharts/eslint.config.js"
           }
         }
       }
-    }
-  },
-  "cli": {
-    "analytics": false,
-    "schematicCollections": [
-      "@angular-eslint/schematics"
-    ]
-  },
-  "schematics": {
-    "@schematics/angular:component": {
-      "type": "component"
-    },
-    "@schematics/angular:directive": {
-      "type": "directive"
-    },
-    "@schematics/angular:service": {
-      "type": "service"
-    },
-    "@schematics/angular:guard": {
-      "typeSeparator": "."
-    },
-    "@schematics/angular:interceptor": {
-      "typeSeparator": "."
-    },
-    "@schematics/angular:module": {
-      "typeSeparator": "."
-    },
-    "@schematics/angular:pipe": {
-      "typeSeparator": "."
-    },
-    "@schematics/angular:resolver": {
-      "typeSeparator": "."
     }
   }
 }

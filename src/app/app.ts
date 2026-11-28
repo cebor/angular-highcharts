@@ -25,13 +25,12 @@ interface ChartCard {
 
 @Component({
   selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css'],
-  standalone: true,
+  templateUrl: './app.html',
+  styleUrl: './app.css',
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [ChartModule]
 })
-export class AppComponent implements OnInit {
+export class App implements OnInit {
   title = 'lib-angular-highcharts';
 
   /** All chart cards rendered in the gallery. */

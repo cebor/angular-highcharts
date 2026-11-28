@@ -1,28 +1,28 @@
 import { TestBed } from '@angular/core/testing';
 import { Chart } from 'angular-highcharts';
-import { AppComponent } from './app.component';
+import { App } from './app';
 
-describe('AppComponent', () => {
+describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AppComponent],
+      imports: [App],
     }).compileComponents();
   });
 
   it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
+    const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;
     expect(app).toBeTruthy();
   });
 
   it(`should have as title 'lib-angular-highcharts'`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
+    const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;
     expect(app.title).toEqual('lib-angular-highcharts');
   });
 
   it('should render the hero title in an h1 tag', () => {
-    const fixture = TestBed.createComponent(AppComponent);
+    const fixture = TestBed.createComponent(App);
     // Keep the chart containers out of the DOM so no real Highcharts render is
     // triggered under jsdom; we only assert the static heading here.
     fixture.componentInstance.hidden = true;
@@ -32,7 +32,7 @@ describe('AppComponent', () => {
   });
 
   it('should build a gallery of chart instances on init()', () => {
-    const fixture = TestBed.createComponent(AppComponent);
+    const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;
     app.init();
     expect(app.charts.length).toBeGreaterThan(0);
